@@ -1,0 +1,120 @@
+{
+  "name": "AECOM AI Headquarters",
+  "floors": [
+    {
+      "floor_name": "V2-A-05",
+      "level": 0,
+      "rooms": {
+        "17": {
+          "id": 17,
+          "name": "11595",
+          "category": "HALLWAY",
+          "adjacent_rooms": [
+            6,
+            7,
+            13,
+            19
+          ],
+          "doors": [
+            "51076",
+            "85912",
+            "86128",
+            "90138"
+          ]
+        },
+        "19": {
+          "id": 19,
+          "name": "11596",
+          "category": "KITCHEN",
+          "adjacent_rooms": [
+            6,
+            17
+          ],
+          "doors": [
+            "86128"
+          ]
+        },
+        "6": {
+          "id": 6,
+          "name": "11594",
+          "category": "LIVING_ROOM",
+          "adjacent_rooms": [
+            13,
+            17,
+            19
+          ],
+          "doors": [
+            "90138",
+            "127033"
+          ]
+        },
+        "7": {
+          "id": 7,
+          "name": "11598",
+          "category": "BEDROOM",
+          "adjacent_rooms": [
+            13,
+            17
+          ],
+          "doors": [
+            "85912"
+          ]
+        },
+        "13": {
+          "id": 13,
+          "name": "11599",
+          "category": "BEDROOM",
+          "adjacent_rooms": [
+            6,
+            7,
+            17
+          ],
+          "doors": [
+            "51076"
+          ]
+        }
+      },
+      "doors": {
+        "51076": {
+          "id": 51076,
+          "is_external": false,
+          "connects_rooms": [
+            13,
+            17
+          ]
+        },
+        "90138": {
+          "id": 90138,
+          "is_external": false,
+          "connects_rooms": [
+            6,
+            17
+          ]
+        },
+        "85912": {
+          "id": 85912,
+          "is_external": false,
+          "connects_rooms": [
+            7,
+            17
+          ]
+        },
+        "127033": {
+          "id": 127033,
+          "is_external": true,
+          "connects_rooms": [
+            6
+          ]
+        },
+        "86128": {
+          "id": 86128,
+          "is_external": false,
+          "connects_rooms": [
+            17,
+            19
+          ]
+        }
+      }
+    }
+  ]
+}

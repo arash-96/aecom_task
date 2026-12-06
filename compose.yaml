@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: buildings
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d buildings"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  # Runs the database migrations once, then exits.
+  # Kept apart from the API so they run once per deploy, not once per API container.
+  migrate:
+    build: .
+    image: aecom-task
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/buildings
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: aecom-task
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/buildings
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: ./pyproject.toml
+        - action: rebuild
+          path: ./uv.lock
+
+volumes:
+  pgdata:
