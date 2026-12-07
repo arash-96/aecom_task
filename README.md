@@ -188,3 +188,20 @@ Building the full response costs a few queries per write. That's negligible at t
 
 - Batch inserts on create. Rows are currently inserted one at a time (5 rooms means 5 inserts), which is easy to read and fine at this size, but slow for large buildings.
 - Let clients ask for a short response on writes (the standard `Prefer: return=minimal` header, or `201` with a `Location` header), so very large buildings aren't sent back on every change.
+
+## Use of AI
+
+I used AI (Claude Code) as a pair programmer for scaffolding, tests and code review. I read every change, ran the tests, and kept it only if I agreed with it.
+
+**What I decided myself**
+- The data model: buildings → floors → rooms and doors, stored in PostgreSQL because the data is relational.
+- Storing each room–door link once (from the door's `connects_rooms`) and using the room's `doors` list only as a consistency check, so there is one source of truth.
+- Keeping the file's ids as `source_id` next to the database primary key, because room and door ids only need to be unique within a floor.
+- Archiving as a soft delete that makes a building read-only, and limiting `PATCH` to the building's own attributes.
+
+**Where AI helped, and what I changed**
+- **Scaffolding.** AI generated the Dockerfile, the endpoints and the SQLAlchemy tables from my model. I rejected parts of it:
+  - It modelled archiving as an `archived_at` timestamp that defaulted to archived. I replaced it with an `archived` boolean that defaults to `false`, because a building should be active from the moment it is created.
+  - It added `created_at` and `updated_at` columns the task didn't need, so I removed them.
+  - It used `BigInteger` everywhere. I switched to `Integer`, because 2 billion ids is far more than this service needs, and it's easy to change back.
+- **Tests.** AI helped write the first test suite. I later went through it and removed tests that only checked Pydantic or FastAPI behaviour or repeated another test (79 → 66 runs, same coverage).
